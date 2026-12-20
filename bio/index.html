@@ -114,10 +114,15 @@ h1 em{font-style:normal;color:var(--or);display:block}
 
 /* A ficha do atleta: a página não diz que acompanha de perto, ela mostra.
    As barras enchem, o professor registra e o aviso aparece, em loop. */
-.ficha{position:relative;border-radius:13px;overflow:hidden;margin-bottom:12px;aspect-ratio:16/10;background:#000}
-.ficha>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transform:scale(1.04)}
-.ficha::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.88) 100%)}
-.ficha .cx{position:absolute;left:10px;right:10px;bottom:10px;z-index:1;padding:10px 11px 11px;border-radius:11px;background:rgba(10,10,10,.82);border:1px solid rgba(255,255,255,.1)}
+/* foto real da turma no topo do bloco principal */
+.turma{position:relative;margin:0 0 12px;border-radius:13px;overflow:hidden;aspect-ratio:16/11;background:#0b1a3a}
+.turma img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 64%}
+.turma::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.78) 100%);pointer-events:none}
+.turma figcaption{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.turma figcaption span{flex:0 0 auto;width:22px;height:2px;background:var(--or)}
+
+.ficha{position:relative;border-radius:var(--r);overflow:hidden;padding:44px 12px 12px;background:linear-gradient(170deg,#1b1410,#121212 60%);border:1px solid #3a2a20}
+.ficha .cx{position:relative;padding:10px 11px 11px;border-radius:11px;background:rgba(10,10,10,.82);border:1px solid rgba(255,255,255,.1)}
 .ficha .cab{display:flex;align-items:center;gap:7px;margin-bottom:8px}
 .ficha .cab b{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .ficha .cab small{margin-left:auto;font-size:.6rem;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
@@ -252,18 +257,10 @@ footer{margin-top:30px;text-align:center}
 
   <!-- 3. ação principal -->
   <div class="hero in" style="--i:3">
-    <div class="ficha" aria-hidden="true">
-      <img src="/bio/quadra.webp" width="960" height="544" alt="" fetchpriority="high">
-      <span class="ex">Exemplo</span>
-      <div class="aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Evolução anotada pelo professor</div>
-      <div class="cx">
-        <div class="cab"><span class="pt"></span><b>Ficha do atleta</b><small>Acompanhamento</small></div>
-        <div class="barra">Técnica<s><i style="--de:.32;--ate:.7"></i></s></div>
-        <div class="barra">Leitura de jogo<s><i style="--de:.24;--ate:.62"></i></s></div>
-        <div class="barra">Físico<s><i style="--de:.4;--ate:.74"></i></s></div>
-        <div class="barra">Confiança<s><i style="--de:.2;--ate:.86"></i></s></div>
-      </div>
-    </div>
+    <figure class="turma">
+      <img src="/bio/copa.webp" width="720" height="900" alt="Bryan com os atletas da BR Soccer em roda, olhando para a câmera, na Copa do Mundo de futsal 2026" fetchpriority="high">
+      <figcaption><span></span>Copa do Mundo de futsal 2026</figcaption>
+    </figure>
 
     <a class="btn pri" id="cta-wa" data-wa="Olá! Vim pelo Instagram e quero agendar uma avaliação para o meu filho na BR Soccer." href="https://wa.me/5554992806531">
       <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8M20.4 3.6C18.2 1.3 15.2 0 12 0 5.5 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg>
@@ -295,6 +292,23 @@ footer{margin-top:30px;text-align:center}
       <button class="chip" type="button" data-p="sonho" aria-pressed="false">Sonha em jogar num clube</button>
     </div>
     <div class="resp" id="resp" hidden aria-live="polite"></div>
+  </section>
+
+  <!-- 4b. acompanhamento -->
+  <section class="in" style="--i:5" aria-labelledby="t-acomp">
+    <h2 class="lbl" id="t-acomp">A evolução é acompanhada</h2>
+    <p class="sub">O professor acompanha de perto como ele está indo.</p>
+    <div class="ficha" aria-hidden="true">
+      <span class="ex">Exemplo</span>
+      <div class="aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Evolução anotada pelo professor</div>
+      <div class="cx">
+        <div class="cab"><span class="pt"></span><b>Ficha do atleta</b><small>Acompanhamento</small></div>
+        <div class="barra">Técnica<s><i style="--de:.32;--ate:.7"></i></s></div>
+        <div class="barra">Leitura de jogo<s><i style="--de:.24;--ate:.62"></i></s></div>
+        <div class="barra">Físico<s><i style="--de:.4;--ate:.74"></i></s></div>
+        <div class="barra">Confiança<s><i style="--de:.2;--ate:.86"></i></s></div>
+      </div>
+    </div>
   </section>
 
   <!-- 5. quem cuida dele -->
